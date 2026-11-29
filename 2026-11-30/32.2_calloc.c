@@ -7,27 +7,31 @@ int main()
 {
   unsigned int size;
 
-  printf("enter the number of elements: ");
+  printf("Enter the number of elements: ");
   scanf("%u", &size);
 
   printf("Allocating %u elements\n", size);
-  int *array = (int *)malloc(size * sizeof(int));
+  int *my_array = (int *)calloc(size, sizeof(int));
 
-  if (array == NULL)
+  if (my_array == NULL)
   {
-    printf("Call to malloc() failed\n");
+    printf("Call to calloc() failed\n");
     return 1;
   }
 
+
+  printf("The array contains the elements: ");
+  printArray(my_array, size);
+
   for (int i = 0; i < size; i++)
   {
-    array[i] = 2 * i + 1;
+    my_array[i] = 2 * i + 1;
   }
 
   printf("The array contains the elements: ");
-  printArray(array, size);
+  printArray(my_array, size);
 
-  free(array);
+  free(my_array);
 
   return 0;
 }

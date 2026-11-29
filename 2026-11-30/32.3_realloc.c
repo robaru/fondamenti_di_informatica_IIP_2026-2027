@@ -7,7 +7,7 @@ int main()
 {
   unsigned int size;
 
-  printf("enter the number of elements: ");
+  printf("Enter the number of elements: ");
   scanf("%u", &size);
 
   printf("Allocating %u elements\n", size);
@@ -24,14 +24,15 @@ int main()
     array[i] = 2 * i + 1;
   }
 
-  printf("Array location before realloc: %p\n", array);
   printf("The array contains the elements: ");
   printArray(array, size);
 
-  // Realloc
+  printf("\n\nArray memory pointer before realloc: %p\n\n", array);
+
+  // Incrementa dimensione array
   unsigned int elements_to_add;
-  printf("enter the number of elements to add: ");
-  scanf("%u", &elements_to_add);
+  printf("Enter the number of elements to add: ");
+  scanf("%u ", &elements_to_add);
   size += elements_to_add;
 
   array = (int *)realloc(array, size * sizeof(int));
@@ -42,12 +43,14 @@ int main()
     return 2;
   }
 
+  printf("Array memory pointer after realloc: %p\n", array);
+
+  // aggiorna valori aggiunti
   for (int i = size - elements_to_add; i < size; i++)
   {
-    array[i] = 2 * i;
+    array[i] = 999;
   }
 
-  printf("Array location after realloc: %p\n", array);
   printf("The array contains the elements: ");
   printArray(array, size);
 
