@@ -18,17 +18,21 @@ struct Node *new_node(char nome[]);
 void add_node_at_tail(struct Node *head, char nome[]);
 void print_list(struct Node *head);
 void delete_list(struct Node *head);
+void delete_list_wrong(struct Node *head);
 
 int main()
 {
   struct Node *head = new_node("Anna");
-  head->next = new_node("Marco");
 
+  //struct Node *second = new_node("Marco");
+  //head->next = second;
+  head->next = new_node("Marco");
 
   add_node_at_tail(head, "Luca");
 
   print_list(head);
 
+  // delete_list_wrong(head); // SBAGLIATA: usa head dopo free
   delete_list(head);
 
   return 0;
@@ -40,7 +44,7 @@ struct Node *new_node(char nome[])
   struct Node *node = (struct Node *)malloc(sizeof(struct Node));
 
   strcpy(node->nome, nome);
-  node->next = NULL; // per ora è l'ultimo nodo
+  node->next = NULL;
 
   return node;
 }
@@ -69,6 +73,17 @@ void print_list(struct Node *head)
     p = p->next;
   }
   printf("NULL\n");
+}
+
+// SBAGLIATA: legge head->next dopo aver liberato head.
+// Il risultato dipende dal sistema: può sembrare funzionare, non terminare o crashare.
+void delete_list_wrong(struct Node *head)
+{
+  while (head != NULL)
+  {
+    free(head);
+    head = head->next;
+  }
 }
 
 // Libera i nodi uno alla volta

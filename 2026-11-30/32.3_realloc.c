@@ -32,8 +32,8 @@ int main()
   // Incrementa dimensione array
   unsigned int elements_to_add;
   printf("Enter the number of elements to add: ");
-  scanf("%u ", &elements_to_add);
-  size += elements_to_add;
+  scanf("%u", &elements_to_add);
+  size += elements_to_add; //size = size + elements_to_add;
 
   array = (int *)realloc(array, size * sizeof(int));
 

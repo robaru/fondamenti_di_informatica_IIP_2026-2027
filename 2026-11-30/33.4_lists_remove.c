@@ -68,7 +68,7 @@ struct Node *new_node(char nome[])
   struct Node *node = (struct Node *)malloc(sizeof(struct Node));
 
   strcpy(node->nome, nome);
-  node->next = NULL; // per ora è l'ultimo nodo
+  node->next = NULL; // questo nodo non è collegato a nessuna lista
 
   return node;
 }
@@ -87,9 +87,10 @@ void print_list(struct Node *head)
 // Libera i nodi uno alla volta
 void delete_list(struct Node *head)
 {
+  struct Node *current = NULL;
   while (head != NULL)
   {
-    struct Node *current = head;
+    current = head;
     head = head->next; // ci si sposta avanti PRIMA di fare free: dopo non si può più leggere next
     free(current);
   }
@@ -98,16 +99,19 @@ void delete_list(struct Node *head)
 // Aggiunge il nodo dopo l'ultimo (vedi 33.3)
 struct Node *insert_tail(struct Node *head, char nome[])
 {
-  if (head == NULL)
+  if (head == NULL) // lista vuota
   {
     return new_node(nome);
   }
 
+  //trova ultimo nodo
   struct Node *last = head;
+
   while (last->next != NULL)
   {
     last = last->next;
   }
+
   last->next = new_node(nome);
 
   return head;
@@ -121,12 +125,9 @@ struct Node *remove_head(struct Node *head)
     return NULL;
   }
 
-  struct Node *old_head = head;
-  head = head->next;
-
-  free(old_head);
-
-  return head;
+  struct Node *new_head = head->next;
+  free(head);
+  return new_head;
 }
 
 // Elimina il nodo che segue prev: prev "salta" il nodo e punta al successivo

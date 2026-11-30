@@ -33,11 +33,16 @@ int main()
   head = insert_tail(head, "Luca");
   print_list(head);
 
+  printf("head prima: %p\n", head);
+  struct Node *anna = head;
+
   head = insert_head(head, "Sara");
+
+  printf("head dopo: %p\n", head);
   print_list(head);
 
-  // Dopo la testa (Sara): head non cambia, quindi non serve riassegnarlo
-  insert_after(head, "Paolo");
+  // Dopo Anna (la vecchia testa): head non cambia, quindi non serve riassegnarlo
+  insert_after(anna, "Paolo");
   print_list(head);
 
   delete_list(head);
@@ -98,7 +103,7 @@ struct Node *insert_tail(struct Node *head, char nome[])
   return head;
 }
 
-// Il nuovo nodo punta alla vecchia testa e diventa la nuova testa
+// valore ritornato è la nuova testa
 struct Node *insert_head(struct Node *head, char nome[])
 {
   struct Node *node = new_node(nome);
@@ -117,7 +122,6 @@ void insert_after(struct Node *prev, char nome[])
   }
 
   struct Node *node = new_node(nome);
-
   node->next = prev->next; // prima il nuovo nodo punta al successivo...
   prev->next = node;       // ...poi prev punta al nuovo nodo (l'ordine conta!)
 }
