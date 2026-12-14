@@ -1,1 +1,9 @@
+# eseguibili compilati: ignora i file senza estensione (cartelle escluse)
+*
+!*.*
+!*/
+
 **/*.DS_Store
+
+# file generati dagli esempi
+scontrino.txt

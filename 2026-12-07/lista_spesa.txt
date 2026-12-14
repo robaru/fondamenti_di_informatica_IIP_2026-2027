@@ -1,0 +1,4 @@
+pane
+latte
+uova
+mele
