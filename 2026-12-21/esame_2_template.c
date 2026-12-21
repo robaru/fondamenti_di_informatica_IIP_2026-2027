@@ -1,6 +1,4 @@
-// Esame, tappa 4: la playlist come lista concatenata, costruita con le funzioni già date.
-// Prima di scrivere le funzioni dell'esercizio, il main costruisce e stampa la lista dell'esempio.
-
+// template esercizio 2
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

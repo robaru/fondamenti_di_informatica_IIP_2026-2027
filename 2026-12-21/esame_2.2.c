@@ -1,6 +1,3 @@
-// Esame, tappa 7: il main prova tutti i casi di remove_song, fino alla lista vuota.
-// Il caso dimenticato nella tappa 6 è la lista vuota: si aggiunge il controllo in cima.
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -39,24 +36,10 @@ int main()
   head = insert_tail(head, "Iron Man", "Black Sabbath", 356.0);
   print_list(head);
 
-  int mod = shorten(head);
-  printf("brani accorciati: %d (atteso 2)\n", mod);
-  print_list(head);
-  printf("lista vuota: %d (atteso 0)\n", shorten(NULL));
-
-  head = remove_song(head, "Please Mr. Postman", "The Beatles"); // in mezzo
+  // head = ... perché la testa può cambiare
+  head = remove_song(head, "Please Mr. Postman", "The Beatles"); // la cover, in mezzo
   print_list(head);
   head = remove_song(head, "Please Mr. Postman", "The Marvelettes"); // in testa
-  print_list(head);
-  head = remove_song(head, "Iron Man", "Pink Floyd"); // titolo giusto, autore sbagliato
-  print_list(head);
-  head = remove_song(head, "Iron Man", "Black Sabbath"); // in fondo
-  print_list(head);
-  head = remove_song(head, "Comfortably Numb", "Pink Floyd"); // in testa
-  print_list(head);
-  head = remove_song(head, "I Heard It Through the Grapevine", "Marvin Gaye"); // unico nodo
-  print_list(head);
-  head = remove_song(head, "Iron Man", "Black Sabbath"); // lista vuota
   print_list(head);
 
   delete_list(head);
@@ -64,48 +47,17 @@ int main()
   return 0;
 }
 
-// Dimezza i brani più lunghi di 300 secondi e ritorna quanti ne ha accorciati
-int shorten(struct Node *head)
-{
-  int accorciati = 0;
-  struct Node *current = head;
 
-  // non so quanti nodi ci sono: while fino a NULL
-  while (current != NULL)
-  {
-    // > e non >=: Grapevine dura 300 s e resta com'è
-    if (current->duration > 300.0)
-    {
-      current->duration = current->duration / 2.0;
-      accorciati++;
-    }
-    current = current->next;
-  }
-
-  // ogni nodo si guarda una volta sola: un brano accorciato non si accorcia di nuovo
-  return accorciati;
-}
-
-// Toglie il brano con quel titolo e quell'autore e ritorna la testa, che può cambiare
 struct Node *remove_song(struct Node *head, const char title[], const char artist[])
 {
-  // lista vuota: niente da togliere (senza questo controllo head->title fa crashare il programma)
-  if (head == NULL)
-  {
-    return NULL;
-  }
-
-  // il brano è il primo: la testa cambia, e non c'è un nodo prima
   if (strcmp(head->title, title) == 0 && strcmp(head->artist, artist) == 0)
   {
     return remove_head(head);
   }
 
-  // altrimenti si guarda sempre il nodo DOPO prev: per toglierlo serve il nodo prima
   struct Node *prev = head;
   while (prev->next != NULL)
   {
-    // strcmp restituisce 0 se le due stringhe sono uguali: devono coincidere titolo E autore
     if (strcmp(prev->next->title, title) == 0 && strcmp(prev->next->artist, artist) == 0)
     {
       remove_after(prev);
@@ -114,7 +66,6 @@ struct Node *remove_song(struct Node *head, const char title[], const char artis
     prev = prev->next;
   }
 
-  // brano non trovato: la lista resta com'è
   return head;
 }
 
