@@ -7,3 +7,6 @@
 
 # file generati dagli esempi
 scontrino.txt
+
+# note per agenti (symlink locale)
+CLAUDE.md
